@@ -1,0 +1,67 @@
+{
+  "slug": "plugin-erc8004",
+  "packageName": "@phantasy/plugin-erc8004",
+  "displayName": "ERC-8004",
+  "description": "ERC-8004 identity and registry integration plugin for Phantasy.",
+  "workspace": "business",
+  "extensionKind": "integration",
+  "category": "protocol",
+  "tags": [
+    "erc8004",
+    "identity",
+    "protocol",
+    "web3"
+  ],
+  "permissions": [
+    "internet"
+  ],
+  "visibility": "public",
+  "repoUrl": "https://github.com/phantasy-bot/plugin-erc8004",
+  "sourceOfTruth": "standalone-repo",
+  "syncMode": "scaffold-package",
+  "phase": "scaffold-only",
+  "repoExists": true,
+  "npmPublished": false,
+  "phantasy": {
+    "displayName": "ERC-8004",
+    "category": "protocol",
+    "tags": [
+      "erc8004",
+      "identity",
+      "protocol",
+      "web3"
+    ],
+    "workspace": "business",
+    "extensionKind": "integration",
+    "permissions": [
+      "internet"
+    ],
+    "platforms": [
+      "node"
+    ],
+    "productionReady": false,
+    "adminSurface": {
+      "tabId": "erc8004",
+      "label": "ERC-8004",
+      "section": "business",
+      "workspace": "business",
+      "kind": "generic",
+      "keywords": [
+        "erc8004",
+        "identity",
+        "protocol",
+        "web3"
+      ]
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  "exportedAt": "2026-03-15T15:23:37.093Z"
+}
