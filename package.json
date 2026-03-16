@@ -1,7 +1,7 @@
 {
   "name": "@phantasy/plugin-erc8004",
   "version": "2.0.0",
-  "private": true,
+  "private": false,
   "description": "ERC-8004 identity and registry integration plugin for Phantasy.",
   "license": "MIT",
   "type": "module",
@@ -32,6 +32,9 @@
     "type": "git",
     "url": "https://github.com/phantasy-bot/plugin-erc8004"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "homepage": "https://github.com/phantasy-bot/plugin-erc8004",
   "scripts": {
     "build": "tsup",
@@ -39,6 +42,9 @@
   },
   "peerDependencies": {
     "@phantasy/agent": "^2.0.0"
+  },
+  "dependencies": {
+    "viem": "^2.46.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -58,6 +64,11 @@
     "extensionKind": "integration",
     "permissions": [
       "internet"
+    ],
+    "pluginDependencies": [
+      {
+        "plugin": "@phantasy/plugin-wallet"
+      }
     ],
     "platforms": [
       "node"
