@@ -1,27 +1,16 @@
-import { BasePlugin, PluginManifest, PluginTool } from "@phantasy/core";
-
-export class Uerc8004Plugin extends BasePlugin {
-  readonly name = "erc8004";
-  readonly version = "1.0.0";
-
-  getManifest(): PluginManifest {
-    return {
-      name: this.name,
-      version: this.version,
-      description: "erc8004 plugin for Phantasy",
-      author: "Phantasy",
-      license: "BUSL-1.1",
-      repository: "https://github.com/phantasy-bot/plugin-erc8004",
-    };
-  }
-
-  getTools(): PluginTool[] {
-    return [];
-  }
-
-  async initialize(): Promise<void> {
-    console.log("[Uerc8004Plugin] Initialized");
-  }
-}
-
-export default Uerc8004Plugin;
+export { ERC8004Plugin } from "./erc8004-plugin";
+export { AgentMetadataService } from "./agent-metadata-service";
+export { handleERC8004Route } from "./erc8004-routes";
+export { ERC8004AuthService } from "./runtime/erc8004-auth-service";
+export { ERC8004Repository } from "./runtime/erc8004-repository";
+export { ERC8004Service } from "./runtime/erc8004-service";
+export {
+  CDPWalletAdapter,
+  EOAWalletAdapter,
+  createWalletAdapter,
+  type CDPWalletLike,
+  type SignMessageParams,
+  type WalletAdapter,
+  type WriteContractParams,
+} from "./runtime/erc8004-wallet-adapter";
+export { default } from "./erc8004-plugin";
