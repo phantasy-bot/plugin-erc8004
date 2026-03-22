@@ -1,0 +1,218 @@
+{
+  "slug": "plugin-erc8004",
+  "packageName": "@phantasy/plugin-erc8004",
+  "displayName": "ERC-8004",
+  "description": "ERC-8004 identity and registry integration plugin for Phantasy.",
+  "workspace": "business",
+  "extensionKind": "integration",
+  "category": "protocol",
+  "tags": [
+    "erc8004",
+    "identity",
+    "protocol",
+    "web3"
+  ],
+  "permissions": [
+    "internet"
+  ],
+  "dependencies": [
+    {
+      "plugin": "@phantasy/plugin-wallet"
+    }
+  ],
+  "visibility": "public",
+  "repoUrl": "https://github.com/phantasy-bot/plugin-erc8004",
+  "sourceOfTruth": "standalone-repo",
+  "syncMode": "source-extract",
+  "phase": "source-extracted",
+  "repoExists": true,
+  "npmPublished": false,
+  "sourceExtract": {
+    "packageDependencies": {
+      "viem": "^2.46.2"
+    },
+    "replacements": [
+      {
+        "from": "\"@/plugin-runtime\"",
+        "to": "\"@phantasy/agent/plugin-runtime\""
+      },
+      {
+        "from": "\"@/plugins/base-plugin\"",
+        "to": "\"@phantasy/agent/plugins\""
+      }
+    ],
+    "files": [
+      {
+        "sourcePath": "src/plugins/erc8004/index.ts",
+        "targetPath": "src/index.ts"
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/erc8004-plugin.ts",
+        "targetPath": "src/erc8004-plugin.ts"
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/erc8004-routes.ts",
+        "targetPath": "src/erc8004-routes.ts",
+        "replacements": [
+          {
+            "from": "import type {\n  AgentConfig,\n  ERC8004Config,\n} from \"@/plugin-runtime\";",
+            "to": "import type { AgentConfig, ERC8004Config } from \"@phantasy/agent/plugin-runtime\";"
+          },
+          {
+            "from": "\"../../contracts/erc8004\"",
+            "to": "\"./contracts/erc8004\""
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/agent-metadata-service.ts",
+        "targetPath": "src/agent-metadata-service.ts",
+        "replacements": [
+          {
+            "from": "import type { AgentConfig } from \"@/plugin-runtime\";",
+            "to": "import type { AgentConfig } from \"@phantasy/agent/plugin-runtime\";"
+          },
+          {
+            "from": "\"../../contracts/erc8004/types\"",
+            "to": "\"./contracts/erc8004/types\""
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/runtime/erc8004-service.ts",
+        "targetPath": "src/runtime/erc8004-service.ts",
+        "replacements": [
+          {
+            "from": "import type { AgentConfig } from \"@/plugin-runtime\";",
+            "to": "import type { AgentConfig } from \"@phantasy/agent/plugin-runtime\";"
+          },
+          {
+            "from": "\"../../../contracts/erc8004\"",
+            "to": "\"../contracts/erc8004\""
+          },
+          {
+            "from": "import { logger } from \"@/logger\";",
+            "to": "import { createPluginModuleLogger } from \"@phantasy/agent/plugin-runtime\";\nconst log = createPluginModuleLogger(\"ERC8004Service\");"
+          },
+          {
+            "from": "\nconst log = logger.module(\"ERC8004Service\");",
+            "to": ""
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/runtime/erc8004-auth-service.ts",
+        "targetPath": "src/runtime/erc8004-auth-service.ts",
+        "replacements": [
+          {
+            "from": "\"../../../contracts/erc8004/types\"",
+            "to": "\"../contracts/erc8004/types\""
+          },
+          {
+            "from": "import { logger } from \"@/logger\";",
+            "to": "import { createPluginModuleLogger } from \"@phantasy/agent/plugin-runtime\";\nconst log = createPluginModuleLogger(\"ERC8004AuthService\");"
+          },
+          {
+            "from": "\nconst log = logger.module(\"ERC8004AuthService\");",
+            "to": ""
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/runtime/erc8004-wallet-adapter.ts",
+        "targetPath": "src/runtime/erc8004-wallet-adapter.ts",
+        "replacements": [
+          {
+            "from": "import { logger } from \"@/logger\";",
+            "to": "import { createPluginModuleLogger } from \"@phantasy/agent/plugin-runtime\";\nconst log = createPluginModuleLogger(\"ERC8004WalletAdapter\");"
+          },
+          {
+            "from": "\nconst log = logger.module(\"ERC8004WalletAdapter\");",
+            "to": ""
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/plugins/erc8004/runtime/erc8004-repository.ts",
+        "targetPath": "src/runtime/erc8004-repository.ts",
+        "replacements": [
+          {
+            "from": "import type { Database } from \"@/storage/database\";",
+            "to": "import type { Database } from \"@phantasy/agent/plugin-runtime\";"
+          }
+        ]
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/index.ts",
+        "targetPath": "src/contracts/erc8004/index.ts"
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/constants.ts",
+        "targetPath": "src/contracts/erc8004/constants.ts"
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/types.ts",
+        "targetPath": "src/contracts/erc8004/types.ts"
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/abis/IdentityRegistry.json",
+        "targetPath": "src/contracts/erc8004/abis/IdentityRegistry.json"
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/abis/ReputationRegistry.json",
+        "targetPath": "src/contracts/erc8004/abis/ReputationRegistry.json"
+      },
+      {
+        "sourcePath": "src/contracts/erc8004/abis/ValidationRegistry.json",
+        "targetPath": "src/contracts/erc8004/abis/ValidationRegistry.json"
+      }
+    ]
+  },
+  "phantasy": {
+    "displayName": "ERC-8004",
+    "category": "protocol",
+    "tags": [
+      "erc8004",
+      "identity",
+      "protocol",
+      "web3"
+    ],
+    "workspace": "business",
+    "extensionKind": "integration",
+    "permissions": [
+      "internet"
+    ],
+    "pluginDependencies": [
+      {
+        "plugin": "@phantasy/plugin-wallet"
+      }
+    ],
+    "platforms": [
+      "node"
+    ],
+    "productionReady": false,
+    "adminSurface": {
+      "tabId": "erc8004",
+      "label": "ERC-8004",
+      "section": "business",
+      "workspace": "business",
+      "kind": "generic",
+      "keywords": [
+        "erc8004",
+        "identity",
+        "protocol",
+        "web3"
+      ]
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  "exportedAt": "2026-03-22T00:40:18.870Z"
+}
